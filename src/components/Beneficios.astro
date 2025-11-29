@@ -1,0 +1,25 @@
+---
+import Container from './Container.astro';
+import Card from './Card.astro';
+import { content } from '../data/content';
+---
+<!-- ============================================ -->
+<!-- SECCIÓN: BENEFICIOS                           -->
+<!-- Editar contenido en: src/data/content.ts       -->
+<!-- ============================================ -->
+<section class="bg-mate-bg">
+  <Container>
+    <div class="text-center animate-on-scroll fade-in-up">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl mb-8 md:mb-12">¿Por qué elegir Selva Misionera?</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+      {content.beneficios.map((b, i) => (
+        <Card class={`animate-on-scroll fade-scale stagger-${i+1}`}>
+          <div class="w-12 h-12 rounded-lg bg-mate-secondary/20 flex items-center justify-center text-mate-primary mb-4">★</div>
+          <h3 class="text-lg font-semibold">{b.title}</h3>
+          <p class="text-sm text-mate-text-light mt-2">{b.description}</p>
+        </Card>
+      ))}
+    </div>
+  </Container>
+</section>

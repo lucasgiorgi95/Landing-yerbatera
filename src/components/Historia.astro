@@ -1,0 +1,40 @@
+---
+import Container from './Container.astro';
+import Card from './Card.astro';
+import { content } from '../data/content';
+import { images, placeholders } from '../data/images';
+---
+<!-- ============================================ -->
+<!-- SECCIÓN: HISTORIA / ORIGEN                    -->
+<!-- Editar contenido en: src/data/content.ts       -->
+<!-- ============================================ -->
+<section class="bg-mate-bg">
+  <Container>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+      <div class="animate-on-scroll fade-in-left order-2 md:order-1">
+        <span class="text-xs tracking-widest text-mate-primary font-semibold">NUESTRA HISTORIA</span>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl mt-3 mb-6">{content.historia.title}</h2>
+        <p class="mb-4 text-mate-text">{content.historia.paragraph1}</p>
+        <p class="mb-6 text-mate-text">{content.historia.paragraph2}</p>
+        <div class="grid grid-cols-3 gap-4">
+          {content.historia.stats.map((s) => (
+            <Card class="text-center py-4"><span class="font-bold text-mate-primary">{s}</span></Card>
+          ))}
+        </div>
+      </div>
+      <div class="animate-on-scroll fade-in-right order-1 md:order-2">
+        <div class="rounded-xl overflow-hidden shadow-soft h-64 md:h-80">
+          <img
+            src="https://images.unsplash.com/photo-mYs2pHYccA8?auto=format&fit=crop&w=1280&h=853&q=80"
+            alt="Tierras rojas de Misiones"
+            class="w-full h-full object-cover"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            crossorigin="anonymous"
+            onerror="this.onerror=null;this.src='https://source.unsplash.com/1280x853/?misiones,iguazu,waterfall,argentina';"
+          />
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

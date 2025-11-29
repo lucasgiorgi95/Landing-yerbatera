@@ -1,0 +1,7 @@
+---
+interface Props { class?: string }
+const { class: klass = '' } = Astro.props as Props;
+---
+<div class={`bg-mate-white rounded-xl p-6 md:p-8 shadow-soft transition-transform duration-200 hover:-translate-y-2 ${klass}`}>
+  <slot />
+</div>

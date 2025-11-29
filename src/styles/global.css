@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  @apply bg-mate-bg text-mate-text antialiased;
+}
+
+/* Spacing above titles */
+h1, h2, h3, h4 { padding-top: 2rem; }
+
+/* Spacing at the bottom of each section */
+section { margin-bottom: 1rem; padding-bottom: 1rem; }
+
+/* Animaciones de scroll (Intersection Observer) */
+.fade-in-up { opacity: 0; transform: translateY(30px); transition: opacity .8s ease-out, transform .8s ease-out; }
+.fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+.fade-in-left { opacity: 0; transform: translateX(-50px); transition: opacity .8s ease-out, transform .8s ease-out; }
+.fade-in-left.visible { opacity: 1; transform: translateX(0); }
+
+.fade-in-right { opacity: 0; transform: translateX(50px); transition: opacity .8s ease-out, transform .8s ease-out; }
+.fade-in-right.visible { opacity: 1; transform: translateX(0); }
+
+.fade-scale { opacity: 0; transform: scale(.9); transition: opacity .6s ease-out, transform .6s ease-out; }
+.fade-scale.visible { opacity: 1; transform: scale(1); }
+
+.stagger-1 { transition-delay: 0s; }
+.stagger-2 { transition-delay: .15s; }
+.stagger-3 { transition-delay: .3s; }
+.stagger-4 { transition-delay: .45s; }
+
+/* Navbar scroll effect */
+nav.is-sticky { background: rgba(90,124,101,.95); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+/* Ensure link visibility on sticky navbar */
+nav.is-sticky a { color: #fdfbf7; }
+nav.is-sticky a:hover { color: #e8dcc4; }

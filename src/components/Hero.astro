@@ -1,0 +1,25 @@
+---
+import Container from './Container.astro';
+import Button from './Button.astro';
+import { content } from '../data/content';
+import { getWhatsappLink } from '../data/config';
+import { images, placeholders } from '../data/images';
+---
+<!-- ============================================ -->
+<!-- SECCIÓN: HERO                                 -->
+<!-- Editar contenido en: src/data/content.ts       -->
+<!-- ============================================ -->
+<section id="inicio" class="relative min-h-[90vh] flex items-center bg-gradient-to-b from-mate-secondary/30 to-mate-bg">
+  <div class="absolute inset-0 bg-[url('https://source.unsplash.com/1920x1080/?tea-plantation')] bg-cover bg-center opacity-20"></div>
+  <Container class="relative z-10 py-24 md:py-32">
+    <div class="max-w-3xl animate-on-scroll fade-in-up">
+      <p class="text-sm tracking-widest text-mate-primary font-semibold">{content.brand.tagline}</p>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mt-4">{content.hero.title}</h1>
+      <p class="text-lg md:text-xl text-mate-text-light mt-6">{content.hero.subtitle}</p>
+      <div class="mt-8 flex items-center gap-4">
+        <Button href={getWhatsappLink('buy')} size="lg">{content.hero.cta1}</Button>
+        <Button href="#donde-comprar" variant="outline" size="lg">{content.hero.cta2}</Button>
+      </div>
+    </div>
+  </Container>
+</section>

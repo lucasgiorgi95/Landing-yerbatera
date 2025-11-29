@@ -1,0 +1,42 @@
+---
+import Container from './Container.astro';
+import { content } from '../data/content';
+import { config } from '../data/config';
+---
+<!-- ============================================ -->
+<!-- SECCIÓN: FOOTER                               -->
+<!-- Editar contenido en: src/data/content.ts       -->
+<!-- ============================================ -->
+<footer class="bg-[#1a1f1a] text-[#e8dcc4]">
+  <Container class="py-16 md:py-20">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+      <div>
+        <div class="font-extrabold text-xl">Yerba Selva Misionera</div>
+        <p class="mt-3 text-sm opacity-90">{content.footer.about}</p>
+        <div class="flex items-center gap-4 mt-4 text-sm">
+          <a href={config.social.instagram} target="_blank" rel="noreferrer" class="hover:underline">Instagram</a>
+          <a href={config.social.facebook} target="_blank" rel="noreferrer" class="hover:underline">Facebook</a>
+          <a href={config.social.whatsapp} target="_blank" rel="noreferrer" class="hover:underline">WhatsApp</a>
+        </div>
+      </div>
+      <div>
+        <div class="font-semibold mb-3">Enlaces</div>
+        <ul class="space-y-2 text-sm">
+          {content.footer.links.map((l) => (<li><a href="#" class="hover:underline">{l}</a></li>))}
+        </ul>
+      </div>
+      <div id="contacto">
+        <div class="font-semibold mb-3">Contacto</div>
+        <ul class="space-y-2 text-sm">
+          <li>Email: {content.contacto.email}</li>
+          <li>Teléfono: {content.contacto.phone}</li>
+          <li>Dirección: {content.contacto.address}</li>
+          <li>Horarios: {content.contacto.hours}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-10 pt-6 border-t border-white/10 text-center text-xs opacity-80">
+      {content.footer.copyright}
+    </div>
+  </Container>
+</footer>

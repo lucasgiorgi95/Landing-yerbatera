@@ -1,0 +1,27 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'outline';
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+const { href, variant = 'primary', size = 'md', class: klass = '' } = Astro.props as Props;
+
+const base = 'inline-flex items-center justify-center rounded-lg transition-transform duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2';
+const sizes: Record<string,string> = { sm: 'px-6 py-3 text-sm', md: 'px-8 py-4 text-base', lg: 'px-10 py-5 text-lg' };
+const variants: Record<string,string> = {
+  primary: 'bg-mate-primary text-mate-white hover:brightness-110 hover:scale-105 focus:ring-mate-accent',
+  secondary: 'bg-mate-accent text-mate-white hover:brightness-110 hover:scale-105 focus:ring-mate-primary',
+  outline: 'border border-mate-primary text-mate-primary hover:bg-mate-primary hover:text-mate-white hover:scale-105 focus:ring-mate-primary',
+};
+const cls = `${base} ${sizes[size]} ${variants[variant]} ${klass}`;
+---
+{href ? (
+  <a href={href} class={cls}>
+    <slot />
+  </a>
+) : (
+  <button type="button" class={cls}>
+    <slot />
+  </button>
+)}

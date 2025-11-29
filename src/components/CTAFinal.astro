@@ -1,0 +1,23 @@
+---
+import Container from './Container.astro';
+import Button from './Button.astro';
+import { content } from '../data/content';
+import { getWhatsappLink } from '../data/config';
+---
+<!-- ============================================ -->
+<!-- SECCIÓN: CTA FINAL                            -->
+<!-- Editar contenido en: src/data/content.ts       -->
+<!-- ============================================ -->
+<section class="relative bg-mate-primary/80">
+  <div class="absolute inset-0 bg-[url('https://source.unsplash.com/1600x900/?hot,beverage,steam')] bg-cover bg-center opacity-30"></div>
+  <div class="relative">
+    <Container>
+      <div class="text-center py-20 md:py-24 lg:py-28 text-mate-white animate-on-scroll fade-scale">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl">{content.ctaFinal.title}</h2>
+        <p class="mt-4 text-lg opacity-90">{content.ctaFinal.subtitle}</p>
+        <div class="mt-8"><Button href={getWhatsappLink('buy')} size="lg" variant="secondary">{content.ctaFinal.cta}</Button></div>
+        <p class="mt-3 text-sm opacity-80">{content.ctaFinal.disclaimer}</p>
+      </div>
+    </Container>
+  </div>
+</section>

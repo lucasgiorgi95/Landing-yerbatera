@@ -1,0 +1,40 @@
+---
+import Container from './Container.astro';
+import Card from './Card.astro';
+import Button from './Button.astro';
+import { content } from '../data/content';
+import { getWhatsappLink } from '../data/config';
+---
+<!-- ============================================ -->
+<!-- SECCIÓN: DÓNDE COMPRARNOS                     -->
+<!-- Editar contenido en: src/data/content.ts       -->
+<!-- ============================================ -->
+<section id="donde-comprar" class="bg-gradient-to-b from-mate-bg-alt/60 to-mate-bg">
+  <Container>
+    <div class="text-center animate-on-scroll fade-in-up">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl mb-8 md:mb-12">Encontranos cerca tuyo</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+      <Card class="animate-on-scroll fade-in-left">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-lg bg-mate-secondary/20 flex items-center justify-center text-mate-primary">🛒</div>
+          <div>
+            <h3 class="text-xl font-semibold">{content.dondeComprar.online.title}</h3>
+            <p class="text-mate-text-light mt-2">{content.dondeComprar.online.description}</p>
+            <div class="mt-4"><Button href={getWhatsappLink('buy')}>{content.dondeComprar.online.cta}</Button></div>
+          </div>
+        </div>
+      </Card>
+      <Card class="animate-on-scroll fade-in-right">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-lg bg-mate-secondary/20 flex items-center justify-center text-mate-primary">📍</div>
+          <div>
+            <h3 class="text-xl font-semibold">{content.dondeComprar.puntosVenta.title}</h3>
+            <p class="text-mate-text-light mt-2">{content.dondeComprar.puntosVenta.description}</p>
+            <div class="mt-4"><Button href="#contacto">{content.dondeComprar.puntosVenta.cta}</Button></div>
+          </div>
+        </div>
+      </Card>
+    </div>
+  </Container>
+</section>

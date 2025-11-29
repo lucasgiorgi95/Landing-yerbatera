@@ -1,0 +1,9 @@
+---
+// Wrapper sencillo para lucide-astro
+interface Props { name: string; class?: string }
+const { name, class: klass = 'w-12 h-12 text-mate-primary' } = Astro.props as Props;
+---
+{ /* @ts-ignore */ }
+<astro-island>
+  <Fragment set:html={`<${name} class=\"${klass}\"></${name}>`} />
+</astro-island>

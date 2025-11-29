@@ -1,0 +1,25 @@
+---
+import Container from './Container.astro';
+import Card from './Card.astro';
+import { content } from '../data/content';
+---
+<!-- ============================================ -->
+<!-- SECCIÓN: PROCESO (Timeline)                   -->
+<!-- Editar contenido en: src/data/content.ts       -->
+<!-- ============================================ -->
+<section id="proceso" class="bg-gradient-to-b from-mate-bg to-mate-bg-alt/60">
+  <Container>
+    <div class="text-center animate-on-scroll fade-in-up">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl mb-8 md:mb-12">Del campo a tu mate</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-8 animate-on-scroll fade-in-up">
+      {content.proceso.map((step, idx) => (
+        <Card class={`text-center stagger-${idx+1}`}>
+          <div class="mx-auto w-16 h-16 rounded-full bg-mate-secondary/20 flex items-center justify-center text-mate-primary text-2xl font-bold">{idx+1}</div>
+          <h3 class="text-lg font-semibold mt-4">{step.title}</h3>
+          <p class="text-sm text-mate-text-light mt-2">{step.description}</p>
+        </Card>
+      ))}
+    </div>
+  </Container>
+</section>

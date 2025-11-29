@@ -1,0 +1,35 @@
+---
+import Container from './Container.astro';
+import Button from './Button.astro';
+import { getWhatsappLink } from '../data/config';
+---
+<!-- ============================================ -->
+<!-- NAVBAR (Sticky)                               -->
+<!-- Editar contenido en: src/data/content.ts      -->
+<!-- ============================================ -->
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all">
+  <Container class="flex items-center justify-between py-4">
+    <a href="#inicio" class="font-extrabold tracking-wide text-mate-primary">Yerba Selva Misionera</a>
+    <div class="hidden md:flex items-center gap-6 text-sm">
+      <a href="#inicio" class="hover:text-mate-primary">Inicio</a>
+      <a href="#nuestra-yerba" class="hover:text-mate-primary">Nuestra Yerba</a>
+      <a href="#proceso" class="hover:text-mate-primary">Proceso</a>
+      <a href="#donde-comprar" class="hover:text-mate-primary">Dónde Comprar</a>
+      <a href="#contacto" class="hover:text-mate-primary">Contacto</a>
+      <Button href={getWhatsappLink('buy')} size="sm">Comprá ahora</Button>
+    </div>
+    <div class="md:hidden">
+      <details>
+        <summary class="cursor-pointer select-none">☰</summary>
+        <div class="absolute right-4 mt-2 bg-mate-white rounded-lg shadow-soft p-4 space-y-2">
+          <a href="#inicio" class="block">Inicio</a>
+          <a href="#nuestra-yerba" class="block">Nuestra Yerba</a>
+          <a href="#proceso" class="block">Proceso</a>
+          <a href="#donde-comprar" class="block">Dónde Comprar</a>
+          <a href="#contacto" class="block">Contacto</a>
+          <Button href={getWhatsappLink('buy')} size="sm" class="w-full">Comprá ahora</Button>
+        </div>
+      </details>
+    </div>
+  </Container>
+</nav>
